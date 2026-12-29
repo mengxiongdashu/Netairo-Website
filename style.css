@@ -126,3 +126,5 @@
 
 select.lang{background:#101b2b;color:var(--ink);cursor:pointer;max-width:150px}select.lang option{background:#101b2b;color:#f2f7fd}
 .header{z-index:9999}.lang{position:relative;z-index:10000;pointer-events:auto;cursor:pointer}
+select.lang{color:#fff;background:#16233a;min-width:130px;height:40px;border:1px solid #3a4f6e;border-radius:10px;padding:0 10px;font-size:14px}
+select.lang option{color:#111;background:#fff}
