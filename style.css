@@ -128,3 +128,4 @@ select.lang{background:#101b2b;color:var(--ink);cursor:pointer;max-width:150px}s
 .header{z-index:9999}.lang{position:relative;z-index:10000;pointer-events:auto;cursor:pointer}
 select.lang{color:#fff;background:#16233a;min-width:130px;height:40px;border:1px solid #3a4f6e;border-radius:10px;padding:0 10px;font-size:14px}
 select.lang option{color:#111;background:#fff}
+select.lang{appearance:none;background:#16233a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237fdbf1' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px;border-radius:999px}
