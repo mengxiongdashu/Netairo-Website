@@ -121,7 +121,7 @@ const ROWS=[
 ];
 ROWS.forEach(r=>{const p=r.split('|');['ko','es','fr','de','pt'].forEach((l,i)=>D[l][p[0]]=p[i+1]);});
 
-const translated=[...document.querySelectorAll('[data-zh]')].map(el=>({el,en:el.innerHTML,key:norm(el.innerHTML),zh:el.dataset.zh,ja:el.dataset.ja||jaMap[norm(el.innerHTML)]||el.innerHTML}));
+const translated=[...document.querySelectorAll('[data-zh]:not(option)')].map(el=>({el,en:el.innerHTML,key:norm(el.innerHTML),zh:el.dataset.zh,ja:el.dataset.ja||jaMap[norm(el.innerHTML)]||el.innerHTML}));
 const ph={en:'Describe your goal, users and key requirements…',zh:'描述你的目标、用户和关键需求…',ja:'目標・ユーザー・要件を入力…',ko:'목표, 사용자, 핵심 요구사항을 입력하세요…',es:'Describe tu objetivo, usuarios y requisitos…',fr:'Décrivez votre objectif, vos utilisateurs et vos besoins…',de:'Ziel, Nutzer und Anforderungen beschreiben…',pt:'Descreva seu objetivo, usuários e requisitos…'};
 const placeholders=[...document.querySelectorAll('[data-placeholder-zh]')].map(el=>({el}));
 const titles={en:'nextAiRO — Technology that simplifies',zh:'nextAiRO 星澜科技 — 让科技简化工作与生活',ja:'nextAiRO — テクノロジーを簡単に',ko:'nextAiRO — 기술을 더 쉽게',es:'nextAiRO — Tecnología que simplifica',fr:'nextAiRO — La technologie en toute simplicité',de:'nextAiRO — Technologie, die vereinfacht',pt:'nextAiRO — Tecnologia que simplifica'};
