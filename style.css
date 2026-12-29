@@ -129,3 +129,21 @@ select.lang{background:#101b2b;color:var(--ink);cursor:pointer;max-width:150px}s
 select.lang{color:#fff;background:#16233a;min-width:130px;height:40px;border:1px solid #3a4f6e;border-radius:10px;padding:0 10px;font-size:14px}
 select.lang option{color:#111;background:#fff}
 select.lang{appearance:none;background:#16233a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237fdbf1' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px;border-radius:999px}
+
+/* Custom language menu with flag images */
+.lang-menu{position:relative;z-index:10000}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 13px 0 11px;color:#fff;background:linear-gradient(160deg,#1a2a44,#131f33);border:1px solid #3a4f6e;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+.lang-btn:hover{border-color:#7fdbf1;box-shadow:0 0 0 3px #7fdbf11f}
+.lang-btn img,.lang-option img{width:22px;height:16px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #ffffff2e;flex-shrink:0}
+.lang-chevron{color:#7fdbf1;transition:transform .2s}
+.lang-menu.open .lang-chevron{transform:rotate(180deg)}
+.lang-list{position:absolute;top:calc(100% + 10px);right:0;min-width:196px;margin:0;padding:7px;list-style:none;background:linear-gradient(165deg,#182740,#101a2c);border:1px solid #3a4f6e;border-radius:16px;box-shadow:0 24px 55px #02070d99,0 0 0 1px #8caaff14;backdrop-filter:blur(16px);animation:lang-pop .16s ease-out}
+@keyframes lang-pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.lang-option{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;color:#dbe7f5;background:transparent;border:0;border-radius:10px;font-size:14.5px;font-weight:550;text-align:left;cursor:pointer;transition:background .14s,color .14s}
+.lang-option span:nth-child(2){flex:1}
+.lang-option:hover{background:#23365a;color:#fff}
+.lang-option.active{background:linear-gradient(120deg,#2b4a7d,#1d3a63);color:#fff}
+.lang-check{color:#7fdbf1;font-weight:800;opacity:0}
+.lang-option.active .lang-check{opacity:1}
+@media(max-width:720px){.lang-btn{padding:0 10px}.lang-label-hide{display:none}.lang-list{min-width:182px}}
+@media(prefers-reduced-motion:reduce){.lang-list{animation:none}.lang-chevron{transition:none}}

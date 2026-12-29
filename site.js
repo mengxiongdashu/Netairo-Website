@@ -128,9 +128,15 @@ const titles={en:'nextAiRO — Technology that simplifies',zh:'nextAiRO 星澜�
 function setLanguage(l){lang=LANGS.includes(l)?l:'en';document.documentElement.lang=lang==='zh'?'zh-CN':lang;
 translated.forEach(t=>{t.el.innerHTML=lang==='en'?t.en:lang==='zh'?t.zh:lang==='ja'?t.ja:(D[lang][t.key]||t.en);});
 placeholders.forEach(t=>t.el.placeholder=ph[lang]||ph.en);
-$('lang').value=lang;document.title=titles[lang];localStorage.setItem('nextAiRO-lang',lang);
+syncLangMenu(lang);document.title=titles[lang];localStorage.setItem('nextAiRO-lang',lang);
 if(!$('brief-result').hidden)renderBrief();}
-$('lang').addEventListener('change',e=>setLanguage(e.target.value));
+const LANG_META={en:['gb','English'],zh:['cn','中文'],ja:['jp','日本語'],ko:['kr','한국어'],es:['es','Español'],fr:['fr','Français'],de:['de','Deutsch'],pt:['pt','Português']};
+function syncLangMenu(l){const m=LANG_META[l]||LANG_META.en;const f=$('lang-flag');f.src='https://flagcdn.com/w40/'+m[0]+'.png';f.srcset='https://flagcdn.com/w80/'+m[0]+'.png 2x';$('lang-label').textContent=m[1];document.querySelectorAll('.lang-option').forEach(o=>{const on=o.dataset.lang===l;o.classList.toggle('active',on);o.setAttribute('aria-selected',String(on));});}
+function closeLangMenu(){$('lang-list').hidden=true;$('lang-btn').setAttribute('aria-expanded','false');$('lang-menu').classList.remove('open');}
+$('lang-btn').addEventListener('click',e=>{e.stopPropagation();const open=$('lang-list').hidden;$('lang-list').hidden=!open;$('lang-btn').setAttribute('aria-expanded',String(open));$('lang-menu').classList.toggle('open',open);});
+document.querySelectorAll('.lang-option').forEach(o=>o.addEventListener('click',()=>{setLanguage(o.dataset.lang);closeLangMenu();$('lang-btn').focus();}));
+document.addEventListener('click',e=>{if(!$('lang-menu').contains(e.target))closeLangMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLangMenu();});
 const q=new URLSearchParams(location.search).get('lang');
 setLanguage(q||localStorage.getItem('nextAiRO-lang')||'en');
 $('menu').addEventListener('click',()=>{const open=$('navlinks').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(open))});
