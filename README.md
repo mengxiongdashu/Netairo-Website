@@ -1,4 +1,4 @@
-# Netairo / 星澜科技 — 官网源码
+# nextAiRO / 星澜科技 — 官网源码
 
 这是官网第一版（与已部署版本一致）的完整静态网页源码。
 Default language: English. Chinese switch is available in the header.
