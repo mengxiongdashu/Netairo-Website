@@ -153,3 +153,5 @@ videoCover.addEventListener('click',()=>{videoFrame.classList.add('playing');pro
 promoVideo.addEventListener('play',()=>videoFrame.classList.add('playing'));
 promoVideo.addEventListener('ended',()=>{videoFrame.classList.remove('playing');promoVideo.load();});
 }
+
+videoFrame.classList.add('playing');promoVideo.play().catch(()=>{promoVideo.muted=true;promoVideo.play();});document.addEventListener('click',()=>{promoVideo.muted=false;},{once:true});
