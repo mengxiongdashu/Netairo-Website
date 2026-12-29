@@ -125,3 +125,4 @@
 .video-shell{max-width:none;width:100%}
 
 select.lang{background:#101b2b;color:var(--ink);cursor:pointer;max-width:150px}select.lang option{background:#101b2b;color:#f2f7fd}
+.header{z-index:9999}.lang{position:relative;z-index:10000;pointer-events:auto;cursor:pointer}
