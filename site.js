@@ -16,3 +16,10 @@ function renderBrief(){const type=$('ptype').value?$('ptype').selectedOptions[0]
 $('brief-form').addEventListener('submit',e=>{e.preventDefault();renderBrief();$('brief-result').hidden=false;});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('brief-text').textContent);$('brief-status').textContent={en:'Project brief copied.',zh:'已复制项目简报。',ja:'コピーしました。'}[lang]}catch{const r=document.createRange();r.selectNodeContents($('brief-text'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);$('brief-status').textContent='Text selected.';}});
 $('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([$('brief-text').textContent],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='nextAiRO-project-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+
+const promoVideo=$('promo-video'),videoCover=$('video-cover'),videoFrame=$('video-frame');
+if(promoVideo&&videoCover&&videoFrame){
+videoCover.addEventListener('click',()=>{videoFrame.classList.add('playing');promoVideo.play().catch(()=>videoFrame.classList.remove('playing'));});
+promoVideo.addEventListener('play',()=>videoFrame.classList.add('playing'));
+promoVideo.addEventListener('ended',()=>{videoFrame.classList.remove('playing');promoVideo.load();});
+}
